@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новый заказ #{{ order.id }}</title>
+    <style>
+        /* Same CSS styles as above */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 20px;
+        }
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .section h2 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .info-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .info-label {
+            font-weight: bold;
+            width: 120px;
+            color: #7f8c8d;
+        }
+        .info-value {
+            flex: 1;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .items-table th {
+            background-color: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+            color: #2c3e50;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .items-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .items-table tr:last-child td {
+            border-bottom: none;
+        }
+        .total-row {
+            font-weight: bold;
+            background-color: #f8f9fa;
+        }
+        .total-row td {
+            padding-top: 15px;
+            font-size: 16px;
+        }
+        .comment-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+            border-radius: 0 0 8px 8px;
+        }
+        .price {
+            font-weight: bold;
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Новый заказ #{{ order.id }}</h1>
+        </div>
+        
+        <div class="content">
+            <!-- Customer Information -->
+            <div class="section">
+                <h2>Информация о покупателе</h2>
+                <div class="info-row">
+                    <span class="info-label">Имя:</span>
+                    <span class="info-value">{{ order.first_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">{{ order.email }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Телефон:</span>
+                    <span class="info-value">{{ order.phone }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Адрес:</span>
+                    <span class="info-value">{{ order.address }}</span>
+                </div>
+            </div>
+            
+            <!-- Order Items -->
+            <div class="section">
+                <h2>Состав заказа</h2>
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Товар</th>
+                            <th>Кол-во</th>
+                            <th>Цена</th>
+                            <th>Сумма</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.price }} руб.</td>
+                            <td class="price">{{ item.total }} руб.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+                <!-- Total Price -->
+                <table class="items-table">
+                    <tbody>
+                        <tr class="total-row">
+                            <td colspan="4" style="text-align: right;">Итоговая сумма:</td>
+                            <td class="price">{{ order.total_price }} руб.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            {% if order.comment %}
+            <!-- Comment -->
+            <div class="section">
+                <h2>Комментарий к заказу</h2>
+                <div class="comment-box">
+                    {{ order.comment }}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="footer">
+            <p>Это автоматическое уведомление о новом заказе в магазине.</p>
+            <p>Время заказа: {{ order.created_at|date:"d.m.Y H:i" }}</p>
+        </div>
+    </div>
+</body>
+</html>

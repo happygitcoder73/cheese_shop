@@ -1,0 +1,76 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Домашняя сыроварня{% endblock %}
+
+{% block content %}
+<section style="padding: 100px 0;">
+    <div class="container">
+        <div class="t744">
+            <div class="t-container" style="display: flex; flex-wrap: wrap; margin: 0 -15px;">
+                <!-- Product Image -->
+                <div class="t744__col t744__col_first" style="width: 50%; padding: 0 15px; box-sizing: border-box;">
+                    <div class="t-slds" style="position: relative; overflow: hidden;">
+                        <div class="t-slds__main">
+                            <div class="t-slds__container">
+                                <div class="t-slds__items-wrapper">
+                                    <div class="t-slds__item t-slds__item_active">
+                                        <div class="t-slds__wrapper">
+                                            {% if product.image %}
+                                                <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                                            {% else %}
+                                                <img src="https://static.tildacdn.pub/tild3730-3538-4438-a161-613431623331/030.jpg" alt="{{ product.name }}" style="width: 100%; height: auto; border-radius: 8px;">
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div class="t744__col" style="width: 50%; padding: 0 15px; box-sizing: border-box;">
+                    <div class="t744__info">
+                        <div class="t744__textwrapper">
+                            <div class="t744__title-wrapper">
+                                <div class="t744__title" style="font-size: 2.5rem; font-weight: 600; margin-bottom: 1rem;">{{ product.name }}</div>
+                            </div>
+                            
+                            <div class="t744__price-wrapper" style="margin-bottom: 1.5rem;">
+                                <div class="t744__price t744__price-item" style="font-size: 2rem;">
+                                    <span class="t744__price-value" style="color: #ff623b; font-weight: 700;">{{ product.price }}</span>
+                                    <span class="t744__price-currency" style="color: #ff623b; font-weight: 700;">р.</span>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                {% if product.stock > 0 %}
+                                    <span style="color: #28a745; font-weight: 500;">В наличии: {{ product.stock }}</span>
+                                {% else %}
+                                    <span style="color: #dc3545; font-weight: 500;">Нет в наличии</span>
+                                {% endif %}
+                            </div>
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">Описание</h3>
+                                <p style="color: #666; line-height: 1.8;">{{ product.description|linebreaks }}</p>
+                            </div>
+                            
+                            <div class="t744__btn-wrapper">
+                                {% if product.stock > 0 %}
+                                    {% if user.is_authenticated %}
+                                        <a href="{% url 'add_to_cart' product.id %}" class="t-btnflex_type_button" style="display: inline-block; padding: 1rem 2rem; background-color: #ff623b; color: #fff; text-decoration: none; border-radius: 7px; font-weight: 500; font-size: 1.1rem;">Добавить в корзину</a>
+                                    {% else %}
+                                        <a href="{% url 'login' %}" class="t-btnflex_type_button" style="display: inline-block; padding: 1rem 2rem; background-color: #ff623b; color: #fff; text-decoration: none; border-radius: 7px; font-weight: 500; font-size: 1.1rem;">Войдите чтобы купить</a>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+<html>
+<head>
+    <title>Список продуктов</title>
+</head>
+<body>
+    <h1>Продукты</h1>
+    <ul>
+        {% for product in products %}
+            <li>{{ product.name }}</li>
+        {% empty %}
+            <li>Пока нет продуктов.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
